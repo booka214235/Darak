@@ -1,5 +1,4 @@
 const mysql = require("mysql2/promise");
-const fs = require("fs");
 const dotenv = require("dotenv");
 dotenv.config();
 
@@ -10,22 +9,23 @@ const db = mysql.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    dateStrings: true
-});
+    dateStrings: true // return dates like '2026-12-01' not Date objects
+}); // configs
 
 
-// User Table
+// Create User Table
 const createUserTable = `CREATE TABLE IF NOT EXISTS USERS (
         ID INT AUTO_INCREMENT PRIMARY KEY,
         USERNAME VARCHAR(255) NOT NULL,
         EMAIL VARCHAR(255) UNIQUE NOT NULL,
         PASSWORD VARCHAR(255) NOT NULL,
         ROLE ENUM('admin', 'host', 'guest') NOT NULL DEFAULT 'guest',
+        IS_ACTIVE BOOLEAN NOT NULL DEFAULT TRUE, -- SOFT DELETE: 1 = active, 0 = deleted (the row stays)
         CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
 `;
 
-// Stays Table (the places hosts rent out)
+// Create Stays Table (the places hosts rent out)
 const createStayTable = `CREATE TABLE IF NOT EXISTS STAYS (
         ID INT AUTO_INCREMENT PRIMARY KEY,
         HOST_ID INT NOT NULL,
@@ -36,10 +36,11 @@ const createStayTable = `CREATE TABLE IF NOT EXISTS STAYS (
         MAX_GUESTS INT NOT NULL,
         IMAGE VARCHAR(255),
         STATUS ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
-        FOREIGN KEY (HOST_ID) REFERENCES USERS(ID) ON DELETE CASCADE
+        IS_ACTIVE BOOLEAN NOT NULL DEFAULT TRUE, -- SOFT DELETE: 1 = active, 0 = deleted (the row stays)
+        FOREIGN KEY (HOST_ID) REFERENCES USERS(ID)
 )`;
 
-// Bookings Table
+// Create Bookings Table
 const createBookingTable = `CREATE TABLE IF NOT EXISTS BOOKINGS (
         ID INT AUTO_INCREMENT PRIMARY KEY,
         STAY_ID INT NOT NULL,
@@ -49,11 +50,11 @@ const createBookingTable = `CREATE TABLE IF NOT EXISTS BOOKINGS (
         GUESTS INT NOT NULL,
         TOTAL_PRICE DECIMAL(10,2) NOT NULL,
         CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID) ON DELETE CASCADE,
-        FOREIGN KEY (GUEST_ID) REFERENCES USERS(ID) ON DELETE CASCADE
+        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID),
+        FOREIGN KEY (GUEST_ID) REFERENCES USERS(ID)
 )`;
 
-// Reviews Table
+// Create Reviews Table
 const createReviewTable = `CREATE TABLE IF NOT EXISTS REVIEWS (
         ID INT AUTO_INCREMENT PRIMARY KEY,
         USER_ID INT NOT NULL,
@@ -61,20 +62,20 @@ const createReviewTable = `CREATE TABLE IF NOT EXISTS REVIEWS (
         RATING INT NOT NULL CHECK (RATING BETWEEN 1 AND 5),
         COMMENT VARCHAR(500),
         CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (USER_ID) REFERENCES USERS(ID) ON DELETE CASCADE,
-        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID) ON DELETE CASCADE,
+        FOREIGN KEY (USER_ID) REFERENCES USERS(ID),
+        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID),
         UNIQUE (USER_ID, STAY_ID)
 )`;
 
-// Messages Table (messages with the host are saved here)
+// Create Messages Table (messages with the host are saved here)
 const createMessageTable = `CREATE TABLE IF NOT EXISTS MESSAGES (
         ID INT AUTO_INCREMENT PRIMARY KEY,
         STAY_ID INT NOT NULL,
         USER_ID INT NOT NULL,
         TEXT VARCHAR(300) NOT NULL,
         CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID) ON DELETE CASCADE,
-        FOREIGN KEY (USER_ID) REFERENCES USERS(ID) ON DELETE CASCADE
+        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID),
+        FOREIGN KEY (USER_ID) REFERENCES USERS(ID)
 )`;
 
 module.exports = {
@@ -85,5 +86,6 @@ module.exports = {
     createReviewTable,
     createMessageTable
 }
+
 
 
