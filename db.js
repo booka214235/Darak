@@ -54,37 +54,12 @@ const createBookingTable = `CREATE TABLE IF NOT EXISTS BOOKINGS (
         FOREIGN KEY (GUEST_ID) REFERENCES USERS(ID)
 )`;
 
-// Create Reviews Table
-const createReviewTable = `CREATE TABLE IF NOT EXISTS REVIEWS (
-        ID INT AUTO_INCREMENT PRIMARY KEY,
-        USER_ID INT NOT NULL,
-        STAY_ID INT NOT NULL,
-        RATING INT NOT NULL CHECK (RATING BETWEEN 1 AND 5),
-        COMMENT VARCHAR(500),
-        CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (USER_ID) REFERENCES USERS(ID),
-        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID),
-        UNIQUE (USER_ID, STAY_ID)
-)`;
-
-// Create Messages Table (messages with the host are saved here)
-const createMessageTable = `CREATE TABLE IF NOT EXISTS MESSAGES (
-        ID INT AUTO_INCREMENT PRIMARY KEY,
-        STAY_ID INT NOT NULL,
-        USER_ID INT NOT NULL,
-        TEXT VARCHAR(300) NOT NULL,
-        CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (STAY_ID) REFERENCES STAYS(ID),
-        FOREIGN KEY (USER_ID) REFERENCES USERS(ID)
-)`;
 
 module.exports = {
     db,
     createUserTable,
     createStayTable,
-    createBookingTable,
-    createReviewTable,
-    createMessageTable
+    createBookingTable
 }
 
 

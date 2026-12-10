@@ -2,7 +2,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 
 const authRouter = require('./routes/authRoutes');
-
+const userRouter = require('./routes/userRoutes');
 
 // Create an instance of the Express application
 const app = express(); 
@@ -11,6 +11,7 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use('/auth', authRouter);
+app.use('/users', userRouter);
 
 module.exports = {
   app,
