@@ -12,7 +12,7 @@ const authRouter = express.Router();
 // Register a new user
 authRouter.post('/register', registerUser);
 
-// Login a user (max 5 tries in 1 minute)
+// Login a user 
 authRouter.post('/login', loginUser);
 
 // Logout a user

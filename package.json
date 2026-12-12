@@ -4,8 +4,7 @@
   "description": "Darak - a simple website for booking holiday stays in Egypt",
   "main": "index.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",

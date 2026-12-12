@@ -110,8 +110,8 @@ const getMyBookings = async (req, res) => {
             s.TITLE, s.CITY, s.IMAGE
             FROM BOOKINGS AS b
             INNER JOIN STAYS AS s ON b.STAY_ID = s.ID
-            WHERE b.GUEST_ID = ?
-            ORDER BY b.CHECK_IN`;
+            WHERE b.GUEST_ID = ?`;
+            
         const [bookings] = await db.query(query, [req.user.id]);
 
         return res.status(200).json({
@@ -164,8 +164,8 @@ const getHostBookings = async (req, res) => {
             FROM BOOKINGS AS b
             INNER JOIN STAYS AS s ON b.STAY_ID = s.ID
             INNER JOIN USERS AS u ON b.GUEST_ID = u.ID
-            WHERE s.HOST_ID = ?
-            ORDER BY b.CHECK_IN`;
+            WHERE s.HOST_ID = ?`;
+            
         const [bookings] = await db.query(query, [req.user.id]);
 
         return res.status(200).json({

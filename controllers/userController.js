@@ -90,7 +90,7 @@ const retrieveAllUsers = async (req, res) => {
 };
 
 // Delete a specific user by ID (admin only)
-// SOFT DELETE: the user is only marked as not active (IS_ACTIVE = 0), so the bookings and reviews stay
+// SOFT DELETE: the user is only marked as not active (IS_ACTIVE = 0), so the bookings stay
 const deleteUserById = async (req, res) => {
     const id = Number(req.params.id);
 

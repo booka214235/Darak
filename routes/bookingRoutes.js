@@ -10,7 +10,6 @@ const { verifyToken, verifyRole } = require('../middlewares/authMiddlewares');
 
 const bookingRouter = express.Router();
 
-// every booking route needs login
 bookingRouter.use(verifyToken);
 
 bookingRouter.post('/', verifyRole(['guest']), createBooking);        // Book a stay

@@ -140,7 +140,6 @@ const loginUser = async (req, res) => {
         ]);
 
         if (users.length === 0) {
-            console.log('Failed login for: ' + cleanEmail); // security log
             return res.status(401).json({
                 message: 'Invalid email or password.'
             });
@@ -155,7 +154,6 @@ const loginUser = async (req, res) => {
         );
 
         if (!isMatch) {
-            console.log('Failed login for: ' + cleanEmail); // security log
             return res.status(401).json({
                 message: 'Invalid email or password.'
             });
@@ -178,8 +176,6 @@ const loginUser = async (req, res) => {
             sameSite: 'lax',
             maxAge: 60 * 60 * 1000 // 1 hour
         });
-
-        console.log('User logged in: ' + cleanEmail); // security log
 
         return res.status(200).json({
             message: 'User logged in successfully',

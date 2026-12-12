@@ -6,8 +6,8 @@ const retrieveAllStays = async (req, res) => {
     // SOFT DELETE: only active stays (IS_ACTIVE = 1) are shown
     const query = `SELECT s.ID, s.TITLE, s.CITY, s.PRICE_PER_NIGHT, s.MAX_GUESTS, s.IMAGE
         FROM STAYS AS s
-        WHERE s.STATUS = 'approved' AND s.IS_ACTIVE = 1
-        ORDER BY s.ID DESC`;
+        WHERE s.STATUS = 'approved' AND s.IS_ACTIVE = 1`;
+        
 
     try {
         const [stays] = await db.query(query);
@@ -112,7 +112,7 @@ const clearLastViewedStay = (req, res) => {
 // Host: get my own stays
 const getMyStays = async (req, res) => {
     try {
-        const query = "SELECT * FROM STAYS WHERE HOST_ID = ? AND IS_ACTIVE = 1 ORDER BY ID DESC";
+        const query = "SELECT * FROM STAYS WHERE HOST_ID = ? AND IS_ACTIVE = 1";
         const [stays] = await db.query(query, [req.user.id]);
 
         return res.status(200).json({
@@ -276,7 +276,7 @@ const deleteStay = async (req, res) => {
             });
         }
 
-        // SOFT DELETE: the stay is only marked as not active, so its bookings and reviews stay
+        // SOFT DELETE: the stay is only marked as not active, so its bookings stay
         await db.query("UPDATE STAYS SET IS_ACTIVE = 0 WHERE ID = ?", [id]);
 
         return res.status(200).json({
@@ -295,8 +295,7 @@ const getPendingStays = async (req, res) => {
         const query = `SELECT s.ID, s.TITLE, s.CITY, s.PRICE_PER_NIGHT, s.MAX_GUESTS, u.USERNAME AS HOST_NAME
             FROM STAYS AS s
             INNER JOIN USERS AS u ON s.HOST_ID = u.ID
-            WHERE s.STATUS = 'pending' AND s.IS_ACTIVE = 1
-            ORDER BY s.ID`;
+            WHERE s.STATUS = 'pending' AND s.IS_ACTIVE = 1`;
         const [stays] = await db.query(query);
 
         return res.status(200).json({
