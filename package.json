@@ -1,0 +1,31 @@
+{
+  "name": "darak",
+  "version": "1.0.0",
+  "description": "Darak - a simple website for booking holiday stays in Egypt",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/booka214235/Darak.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/booka214235/Darak/issues"
+  },
+  "homepage": "https://github.com/booka214235/Darak#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.1"
+  }
+}
